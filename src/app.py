@@ -38,7 +38,13 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
-    }
+    },
+    "Riverside Rowing": {"description":"Practice rowing techniques and participate in friendly relay races","schedule":"Mondays and Wednesdays, 4:00 PM - 5:30 PM","max_participants":16,"participants":[]},
+    "Indoor Rock Climbing": {"description":"Learn climbing skills, safety techniques, and route planning","schedule":"Fridays, 3:30 PM - 5:30 PM","max_participants":14,"participants":[]},
+    "Theater Ensemble": {"description":"Explore acting, staging, and ensemble performance in original plays","schedule":"Tuesdays and Thursdays, 4:00 PM - 5:30 PM","max_participants":18,"participants":[]},
+    "Digital Photography Club": {"description":"Learn composition, lighting, editing, and visual storytelling","schedule":"Wednesdays, 3:45 PM - 5:00 PM","max_participants":20,"participants":[]},
+    "Debate Society": {"description":"Develop persuasive speaking and analytical argument skills","schedule":"Mondays, 3:30 PM - 4:45 PM","max_participants":24,"participants":[]},
+    "Astronomy Explorers": {"description":"Study stars, planets, observation techniques, and space science","schedule":"Thursdays, 4:00 PM - 5:30 PM","max_participants":22,"participants":[]},
 }
 
 
@@ -62,6 +68,11 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
+    # Validate student is not already signed up
+    normalized_email = email.strip().lower()
+    if any(participant.strip().lower() == normalized_email for participant in activity["participants"]):
+        raise HTTPException(status_code=409, detail="Student is already signed up for this activity")
+
     # Add student
-    activity["participants"].append(email)
+    activity["participants"].append(normalized_email)
     return {"message": f"Signed up {email} for {activity_name}"}
